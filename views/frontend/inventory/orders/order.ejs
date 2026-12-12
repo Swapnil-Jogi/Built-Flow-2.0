@@ -1,0 +1,71 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
+    <div>
+      <h1 class="text-4xl font-black text-gray-900" style="font-family: 'Playfair Display', serif;">My Orders</h1>
+      <p class="text-gray-500 mt-1">All placed material orders</p>
+    </div>
+    <div class="flex items-center gap-2 bg-amber-100 border border-amber-200 rounded-xl px-4 py-2">
+      <i class="fa-solid fa-triangle-exclamation text-amber-500 text-sm"></i>
+      <span class="text-amber-700 text-sm font-medium">Order management coming soon</span>
+    </div>
+  </div>
+
+  <% if(!allMaterials || allMaterials.length === 0) { %>
+  <div class="text-center py-24">
+    <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+      <i class="fa-solid fa-cart-shopping text-gray-400 text-3xl"></i>
+    </div>
+    <h3 class="text-xl font-bold text-gray-700 mb-2">No orders yet</h3>
+    <p class="text-gray-400">Place your first order from the materials page.</p>
+    <a href="/inventory/material" class="inline-flex items-center gap-2 mt-4 px-5 py-2.5 bg-gradient-to-r from-orange-500 to-pink-500 text-white font-semibold rounded-xl hover:from-orange-600 hover:to-pink-600 transition-all shadow-md">
+      Browse Materials
+    </a>
+  </div>
+  <% } else { %>
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr class="bg-gradient-to-r from-gray-50 to-gray-100 border-b border-gray-200">
+            <th class="text-left px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Material</th>
+            <th class="text-left px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Supplier</th>
+            <th class="text-left px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Price</th>
+            <th class="text-left px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Stock</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          <% for(let material of allMaterials) { %>
+          <tr class="hover:bg-orange-50/30 transition-colors">
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-gradient-to-br from-orange-400 to-pink-500 rounded-lg flex items-center justify-center">
+                  <i class="fa-solid fa-cube text-white text-sm"></i>
+                </div>
+                <span class="font-semibold text-gray-900"><%= material.name %></span>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-gray-600 text-sm"><%= material.supplier %></td>
+            <td class="px-6 py-4 font-semibold text-gray-900">₹<%= material.price.toLocaleString('en-in') %></td>
+            <td class="px-6 py-4">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">
+                <%= material.stock %> units
+              </span>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pay Now -->
+  <div class="mt-6 flex justify-end">
+    <a href="/inventory/payment" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold rounded-xl hover:from-emerald-600 hover:to-teal-700 transition-all shadow-lg">
+      <i class="fa-solid fa-credit-card"></i> Pay Now
+    </a>
+  </div>
+  <% } %>
+</div>

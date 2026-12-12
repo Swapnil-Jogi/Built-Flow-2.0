@@ -1,0 +1,84 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+  <div class="mb-6">
+    <a href="/project" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-orange-500 transition-colors">
+      <i class="fa-solid fa-arrow-left"></i> Back to Projects
+    </a>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+    <!-- Project Image -->
+    <div class="relative h-72 md:h-96 overflow-hidden">
+      <img src="<%= project.image.url %>" alt="<%= project.name %>" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+      <div class="absolute bottom-6 left-6 text-white">
+        <span class="inline-block bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Construction Project</span>
+        <h1 class="text-3xl md:text-4xl font-black" style="font-family: 'Playfair Display', serif;"><%= project.name %></h1>
+      </div>
+    </div>
+
+    <!-- Project Details -->
+    <div class="p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-file-lines text-orange-500 text-sm"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Description</p>
+              <p class="text-gray-700 mt-1 leading-relaxed"><%= project.description %></p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 bg-pink-100 rounded-lg flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-location-dot text-pink-500 text-sm"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Location</p>
+              <p class="text-gray-700 mt-1 font-medium"><%= project.location %></p>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-indian-rupee-sign text-indigo-500 text-sm"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Budget</p>
+              <p class="text-2xl font-black text-gray-900 mt-1">₹ <%= project.totalBudget.toLocaleString("en-in") %></p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-calendar-days text-emerald-500 text-sm"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Timeline</p>
+              <p class="text-gray-700 mt-1 text-sm">
+                Start: <span class="font-medium"><%= project.createdAt.toString().split("").slice(4, 15).join("") %></span><br/>
+                Updated: <span class="font-medium"><%= project.updatedAt.toString().split("").slice(4, 15).join("") %></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <% if(typeof currUser !== 'undefined' && currUser && (currUser.role === "Admin" || currUser.role === "Project_Manager")) { %>
+      <div class="flex gap-3 pt-6 border-t border-gray-100">
+        <a href="/project/<%= project._id %>/edit" class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-orange-400 to-orange-500 text-white font-semibold rounded-xl hover:from-orange-500 hover:to-orange-600 transition-all shadow-md">
+          <i class="fa-solid fa-pen-to-square"></i> Edit Project
+        </a>
+        <form method="POST" action="/project/<%= project._id %>?_method=DELETE">
+          <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-red-400 to-rose-500 text-white font-semibold rounded-xl hover:from-red-500 hover:to-rose-600 transition-all shadow-md" onclick="return confirm('Delete this project?')">
+            <i class="fa-solid fa-trash"></i> Delete
+          </button>
+        </form>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,75 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="max-w-2xl mx-auto px-4 sm:px-6 py-10">
+  <div class="mb-6">
+    <a href="/project/<%= project._id %>" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-orange-500 transition-colors">
+      <i class="fa-solid fa-arrow-left"></i> Back to Project
+    </a>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+    <div class="bg-gradient-to-r from-orange-400 to-orange-500 px-8 py-6 text-white">
+      <h1 class="text-2xl font-black" style="font-family: 'Playfair Display', serif;">Edit Project</h1>
+      <p class="text-orange-100 text-sm mt-1">Update the details of your project</p>
+    </div>
+
+    <form method="POST" action="/project/<%= project._id %>?_method=PUT" novalidate class="needs-validation p-8 space-y-5" enctype="multipart/form-data">
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1.5">Project Name <span class="text-red-400">*</span></label>
+        <input type="text" name="Project[name]" value="<%= project.name %>" required
+          class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1.5">Description <span class="text-red-400">*</span></label>
+        <textarea name="Project[description]" rows="4" required
+          class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all resize-none"><%= project.description %></textarea>
+      </div>
+
+      <!-- Current Image Preview -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Current Image</label>
+        <img src="<%= originalImageUrl %>" alt="Current project image" class="h-32 rounded-xl object-cover border border-gray-200 shadow-sm" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1.5">Replace Image <span class="text-gray-400 font-normal text-xs">(optional)</span></label>
+        <input type="file" name="Project[image]" accept="image/*"
+          class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-400 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-orange-50 file:text-orange-600 file:font-medium text-sm cursor-pointer" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1.5">Location <span class="text-red-400">*</span></label>
+        <input type="text" name="Project[location]" value="<%= project.location %>" required
+          class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">Total Budget (₹) <span class="text-red-400">*</span></label>
+          <input type="number" name="Project[totalBudget]" value="<%= project.totalBudget %>" required
+            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">Start Date</label>
+          <input type="date" id="startDate" value="<%= project.created_at %>"
+            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">End Date</label>
+          <input type="date" id="endDate" value="<%= project.updated_at %>"
+            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all" />
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button type="submit" class="flex-1 py-3.5 px-6 bg-gradient-to-r from-orange-500 to-pink-500 text-white font-bold rounded-xl hover:from-orange-600 hover:to-pink-600 transition-all shadow-lg text-base">
+          <i class="fa-solid fa-floppy-disk mr-2"></i>Save Changes
+        </button>
+        <a href="/project/<%= project._id %>" class="px-6 py-3.5 border border-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-all text-base text-center">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
